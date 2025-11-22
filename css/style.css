@@ -1,0 +1,235 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #000;
+  font-family: "Montserrat", sans-serif;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* Page Loader */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  background-color: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20000;
+}
+
+.logo-img{
+  width: 80px;
+  user-select: none;
+}
+
+/* Closed Box */
+.closed-box {
+  width: 70px;
+  height: 100vh;
+  background: white;
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 0 10px 10px 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 5px;
+  transition: left 0.6s; /* الحركة سلسة */
+}
+
+.closed-box.shift {
+  left: 250px; /* يتحرك مع الـ side-nav */
+}
+
+.closed-logo {
+  width: 45px;
+  user-select: none;
+}
+
+.open-btn {
+  margin-top: 270%;
+  font-size: 25px;
+  border: none;
+  background: transparent;
+  color: black;
+  cursor: pointer;
+}
+
+/* Side Nav */
+.side-nav {
+  width: 250px;
+  height: 100vh;
+  background-color: #0D0D0D;
+  position: fixed;
+  top: 0;
+  left: -250px;
+  transition: .6s;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+}
+.side-nav.open {
+  left: 0;
+  z-index: 20000 !important;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 28px;
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  cursor: pointer;
+}
+
+/* Nav Links Animation */
+.nav-links li {
+  padding: 15px 25px;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: .4s;
+}
+.side-nav.open .nav-links li {
+  opacity: 1;
+  transform: translateY(0);
+}
+.nav-links li:hover {
+  color: #ffcc00;
+}
+.nav-footer .icons i:hover{
+    color: #ffcc00;
+}
+
+.googl{
+  position: absolute;
+  bottom: 70px;
+  left:30%;
+  color: #0D0D0D;
+}
+.googl:hover,.googl2:hover{
+  color: #e9d790;
+}
+.googl2{
+  position: absolute;
+  bottom: 10px;
+  left:30%;
+  color: #0D0D0D;
+}
+
+.nav-footer{
+  position: absolute;
+  margin-left:20%;
+  bottom: 5px;
+}
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0,0,0,.6);
+  opacity: 0;
+  visibility: hidden;
+  transition: .4s;
+  z-index: 9990;
+}
+.overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Meals */
+.meal {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 10px;
+}
+.meal img {
+  width: 100%;
+  border-radius: 10px;
+}
+.meal-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  background: rgba(255,255,255,0.9);
+  color: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 10px;
+  font-size: 20px;
+  border-radius: 10px;
+  transform: translateY(100%);
+  opacity: 0;
+  transition: all 0.5s ease;
+}
+.meal:hover .meal-layer {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.contact-grid input,
+.form-control {
+  background-color: #818385 !important;
+}
+
+/* Search Inputs */
+.search-inputs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+.search-inputs input {
+  flex: 1;
+  min-width: 150px;
+  max-width: 300px;
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+/* Invalid messages */
+.invalid-msg {
+  color: #ff4141;
+  font-size: 14px;
+  display: none;
+}
+
+/* Animations for nav links */
+@keyframes slideLinks {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0px); opacity: 1; }
+}
+.side-nav.open .nav-links li { animation: slideLinks .6s ease forwards; }
+.side-nav.open .nav-links li:nth-child(1) { animation-delay: .1s; }
+.side-nav.open .nav-links li:nth-child(2) { animation-delay: .2s; }
+.side-nav.open .nav-links li:nth-child(3) { animation-delay: .3s; }
+.side-nav.open .nav-links li:nth-child(4) { animation-delay: .4s; }
+.side-nav.open .nav-links li:nth-child(5) { animation-delay: .5s; }
+
+@media (max-width: 576px) {
+    .form-control {
+        width: 80% !important;   
+        margin-left: auto;          
+    }
+
+    .invalid-msg {
+        text-align: center;     
+    }
+}
